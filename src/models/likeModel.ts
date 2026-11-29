@@ -1,9 +1,4 @@
-import {
-  CallbackWithoutResultAndOptionalError,
-  model,
-  Schema,
-  Types,
-} from 'mongoose';
+import { model, Schema, Types } from 'mongoose';
 
 export interface ILike {
   user: Types.ObjectId;

@@ -8,7 +8,7 @@ import { sendResponse } from '@/utils/sendResponse';
 
 export const updatePassword = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
-    const { oldPassword, newPassword, confirmPassword } = req.body;
+    const { oldPassword, newPassword } = req.body;
 
     const user = await User.findOne({ email: req.currentuser?.email }).select(
       '+password',

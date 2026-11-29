@@ -12,7 +12,7 @@ export const uploadCoverPhoto = catchAsync(
 
     const { secure_url } = await uploadToCloudinary(req.file.buffer, 'images');
 
-    const user = await User.findByIdAndUpdate(
+    await User.findByIdAndUpdate(
       req.currentuser?._id,
       {
         coverPhoto: secure_url,

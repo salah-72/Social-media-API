@@ -1,4 +1,3 @@
-import Block from '@/models/blockModel';
 import Follow from '@/models/followModel';
 import Like from '@/models/likeModel';
 import catchAsync from '@/utils/catchAsync';

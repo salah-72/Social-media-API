@@ -11,7 +11,8 @@ import { Request, Response, NextFunction } from 'express';
 export const createStory = catchAsync(
   async (req: Request, res: Response, next: NextFunction) => {
     const author = req.currentuser?._id;
-    let { content, whoCanSee } = req.body;
+    const { content } = req.body;
+    let { whoCanSee } = req.body;
 
     let img: { url: string; publicId: string } | undefined;
     let video:

@@ -1,10 +1,10 @@
 import catchAsync from '@/utils/catchAsync';
 import { getLastSeen, isUserOnline } from '@/utils/presence';
 import { sendResponse } from '@/utils/sendResponse';
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
 
 export const getOnlineStatus = catchAsync(
-  async (req: Request, res: Response, next: NextFunction) => {
+  async (req: Request, res: Response) => {
     const { id } = req.params;
 
     const online = await isUserOnline(id);

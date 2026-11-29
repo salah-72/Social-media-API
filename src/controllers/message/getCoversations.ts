@@ -61,7 +61,7 @@ export const getConversations = catchAsync(
       unreadCounts.map((u) => [u._id.toString(), u.count]),
     );
 
-    const result = conversations.map((c, i) => {
+    const result = conversations.map((c) => {
       const base = {
         _id: c._id,
         isGroup: c.isGroup,

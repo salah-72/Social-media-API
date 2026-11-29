@@ -1,5 +1,4 @@
 import Comment from '@/models/commentModel';
-import Post from '@/models/postModel';
 import catchAsync from '@/utils/catchAsync';
 import { getUsersFromCache } from '@/utils/getUsersFromCache';
 import redisClient from '@/utils/redis';
@@ -14,11 +13,6 @@ export const getComments = catchAsync(async (req: Request, res: Response) => {
   const skip = (page - 1) * limit;
 
   const blocksIds = [...(req.blockIds ?? [])];
-
-  const post = await Post.findById(postId)
-    .select('-status -__v')
-    .populate('author', 'username profilePhoto firstName lastName')
-    .lean();
 
   const comments = await Comment.aggregate([
     {

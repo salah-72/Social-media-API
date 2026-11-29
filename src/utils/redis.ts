@@ -11,6 +11,7 @@ try {
     );
   }
 } catch (err) {
+  // eslint-disable-next-line preserve-caught-error -- Error `cause` needs lib es2022 (tsconfig targets es6); err.message is already included below
   throw new Error(
     `Invalid REDIS_URL: "${REDIS_URL}" (${err instanceof Error ? err.message : err}). ` +
       `Expected a URL like redis://localhost:6379. ` +

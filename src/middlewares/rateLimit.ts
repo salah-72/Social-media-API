@@ -1,4 +1,5 @@
 import redisClient from '@/utils/redis';
+import { logger } from '@/lib/winston';
 import appError from '@/utils/appError';
 import catchAsync from '@/utils/catchAsync';
 import { Request, Response, NextFunction } from 'express';
@@ -44,8 +45,8 @@ export const rateLimit = (options: RateLimitOptions) =>
     const routePath = req.baseUrl + (req.route?.path ?? req.path);
     const key = `ratelimit:${identifier}:${req.method}:${routePath}`;
 
-    let count = 0;
-    let ttl = windowSec;
+    let count: number;
+    let ttl: number;
 
     try {
       const result = (await redisClient.eval(luaRateLimitScript, {
@@ -56,7 +57,7 @@ export const rateLimit = (options: RateLimitOptions) =>
       count = Number(result[0]);
       ttl = Number(result[1]);
     } catch (err) {
-      console.error('Redis Rate Limiter Error:', err);
+      logger.error('Redis rate limiter error, allowing request', { err });
       return next();
     }
 

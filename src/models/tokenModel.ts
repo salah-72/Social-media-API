@@ -1,5 +1,4 @@
 import mongoose, { Types } from 'mongoose';
-import { string } from 'zod';
 
 interface IToken {
   token: string;

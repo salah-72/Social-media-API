@@ -1,4 +1,3 @@
-import Block from '@/models/blockModel';
 import Comment from '@/models/commentModel';
 import User from '@/models/userModel';
 import appError from '@/utils/appError';

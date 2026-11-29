@@ -1,5 +1,5 @@
 import catchAsync from '@/utils/catchAsync';
-import e, { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import User from '@/models/userModel';
 import { IUser } from '@/models/userModel';
 import appError from '@/utils/appError';
