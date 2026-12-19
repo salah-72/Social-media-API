@@ -46,7 +46,7 @@ export const timeLinePosts = catchAsync(async (req: Request, res: Response) => {
           pipeline: [{ $match: othersFilter }, { $addFields: { feedRank: 1 } }],
         },
       },
-      { $sort: { feedRank: 1, publishedAt: -1 } },
+      { $sort: { feedRank: 1, publishedAt: -1, _id: -1 } },
       { $skip: skip },
       { $limit: limit },
       { $project: { __v: 0, feedRank: 0 } },

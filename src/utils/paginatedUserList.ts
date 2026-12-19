@@ -35,7 +35,11 @@ export const fetchPaginatedUserList = async <
 
   let query = model.find(filter);
   if (select) query = query.select(select);
-  if (sort) query = query.sort(sort);
+  const tieBreak = sort ? Object.values(sort)[0] : 1;
+  query = query.sort({
+    ...sort,
+    ...(sort && '_id' in sort ? {} : { _id: tieBreak }),
+  });
 
   const [docs, total] = await Promise.all([
     query.skip(skip).limit(limit).lean<TDoc[]>(),
